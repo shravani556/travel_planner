@@ -1,0 +1,43 @@
+find_flights:
+  description: >
+    Research round-trip flight options from {origin} to {destination} for {dates}.
+    Compare at least 3 options. Include airline, route, layovers, approximate
+    timing, pros, cons, and estimated price.
+  expected_output: >
+    A ranked list of 3 flight options with estimated price, timing, layovers,
+    pros, cons, and best-value recommendation.
+  agent: flight_finder
+find_hotels:
+  description: >
+    Research 3 hotel options in {destination} for {dates}. The preferred travel
+    style is {travel_style}. Consider location, comfort, safety, ratings,
+    convenience, and budget fit.
+  expected_output: >
+    3 hotel recommendations with estimated nightly cost, location benefits,
+    pros, cons, and best overall choice.
+  agent: hotel_scout
+plan_activities:
+  description: >
+    Create a detailed {num_days}-day itinerary for {destination}. Include morning,
+    afternoon, and evening activities. Balance sightseeing, food, local culture,
+    relaxation, shopping, and practical travel time.
+  expected_output: >
+    A day-by-day itinerary with activities, timing, descriptions, estimated costs,
+    and practical travel notes.
+  agent: activity_planner
+  context:
+    - find_flights
+    - find_hotels
+optimize_budget:
+  description: >
+    Review the flight, hotel, and activity recommendations. The total trip budget
+    is {budget}. Create a final polished travel plan that stays within budget.
+    If anything seems too expensive, suggest lower-cost alternatives.
+  expected_output: >
+    Final travel itinerary with flight recommendation, hotel recommendation,
+    daily plan, estimated budget breakdown, and money-saving suggestions.
+  agent: budget_optimizer
+  context:
+    - find_flights
+    - find_hotels
+    - plan_activities
